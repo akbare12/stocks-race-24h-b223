@@ -17,8 +17,8 @@ const SELL_BPS = 120;
 const ENTRY_BAR = 40;
 const ROTATE_EVERY = 240;
 const MOM_BARS = 120;
-const TP_BPS = 140n;
-const SL_BPS = -110n;
+const TP_BPS = 260n;
+const SL_BPS = -170n;
 const EXIT_BAR = 1338;
 const PACER_EVERY = 120;
 const PACER_HOLD = 45;
@@ -165,7 +165,7 @@ await runBars({
       if (value < 20n * MIC) continue;
       const gainBps = ((value - pos.cost) * 10_000n) / pos.cost;
       const lastSold = soldAtBar.get(s) ?? -9999;
-      if ((gainBps >= TP_BPS || gainBps <= SL_BPS) && bar - lastSold >= 30) {
+      if ((gainBps >= TP_BPS || gainBps <= SL_BPS) && bar - lastSold >= 90) {
         const o = sellFull(state, bar, s);
         if (o) {
           orders.push(o);
